@@ -119,6 +119,21 @@ func main() {
 		compareGrantAttributes(conn1, conn2)
 	} else if schemaType == "SCHEMA" {
 		compareSchematas(conn1, conn2)
+	} else if schemaType == "TABLE_PLUS" {
+		// fmt.Println(">>>>>>> 1")
+		compareTables(conn1, conn2)
+		// fmt.Println(">>>>>>> 2")
+		compareSequences(conn1, conn2)
+		// fmt.Println(">>>>>>> 3")
+		compareColumns(conn1, conn2)
+		// fmt.Println(">>>>>>> 4")
+		compareIndexes(conn1, conn2) // includes PK and Unique constraints
+		// fmt.Println(">>>>>>> 5")
+		compareForeignKeys(conn1, conn2)
+		// fmt.Println(">>>>>>> 6")
+		// compareFunctions(conn1, conn2)
+		// fmt.Println(">>>>>>> 7")
+		// compareTriggers(conn1, conn2)
 	} else if schemaType == "ROLE" {
 		compareRoles(conn1, conn2)
 	} else if schemaType == "SEQUENCE" {
